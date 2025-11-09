@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waifu Chat Simulator</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 { font-size: 2em; margin-bottom: 5px; }
+    h3 { font-weight: normal; color: #aaa; margin-top: 0; }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    button:hover { background-color: #555; }
+    #chatArea {
+      border: 1px solid #444;
+      padding: 15px;
+      width: 80%;
+      height: 300px;
+      margin: 20px auto;
+      background-color: #222;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .user { color: #00b7ff; }
+    .bot { color: #ff66cc; }
+    input {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      width: 60%;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="menu">
+    <h1>Waifu Chat Simulator</h1>
+    <h3>dasar wibu 🤢</h3>
+    <button onclick="mulai()">Mulai</button>
+  </div>
+
+  <div id="konfirmasi" style="display:none;">
+    <p>Serius lo ngelakuin ini? 💀</p>
+    <button onclick="tobat()">Tobat</button>
+    <button onclick="lanjut()">Apansi lanjut aja</button>
+  </div>
+
+  <div id="chat" style="display:none;">
+    <div id="chatArea"></div>
+    <div id="inputArea">
+      <input type="text" id="userInput" placeholder="Ketik pesan..." />
+      <button onclick="kirimPesan()">Kirim</button>
+    </div>
+  </div>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const konfirmasi = document.getElementById('konfirmasi');
+    const chat = document.getElementById('chat');
+    const chatArea = document.getElementById('chatArea');
+    const userInput = document.getElementById('userInput');
+    let tahap = 0;
+    let chatAktif = true;
+
+    function mulai() {
+      menu.style.display = 'none';
+      konfirmasi.style.display = 'block';
+    }
+
+    function tobat() {
+      konfirmasi.style.display = 'none';
+      menu.style.display = 'block';
+    }
+
+    function lanjut() {
+      konfirmasi.style.display = 'none';
+      chat.style.display = 'block';
+      tulisBot("Waifu-mu online 💅");
+    }
+
+    function tulisUser(teks) {
+      const p = document.createElement('p');
+      p.classList.add('user');
+      p.textContent = "Kamu: " + teks;
+      chatArea.appendChild(p);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function tulisBot(teks) {
+      const p = document.createElement('p');
+      p.classList.add('bot');
+      p.textContent = "Waifu: " + teks;
+      chatArea.appendChild(p);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function kirimPesan() {
+      if (!chatAktif) return;
+      const teks = userInput.value.trim().toLowerCase();
+      if (teks === "") return;
+      tulisUser(userInput.value);
+      userInput.value = "";
+
+      if (tahap === 0) {
+        if (teks.includes("hi") || teks.includes("hai") || teks.includes("halo")) {
+          tulisBot("Apa lu kacung");
+          tahap = 1;
+        } else {
+          tulisBot("??? ngomong apaan si");
+        }
+      } else if (tahap === 1) {
+        if (teks.includes("dih") || teks.includes("apaan") || teks.includes("si")) {
+          tulisBot("Berisik lah lu, gw benci lo 😎");
+          tahap = 2;
+        } else {
+          tulisBot("Berisik lah lu, gw benci lo 😎");
+          tahap = 2;
+        }
+      } else if (tahap === 2) {
+        tulisBot("Udahlah gausah chat gw 🙄");
+        const endText = document.createElement('p');
+        endText.style.color = "#f55";
+        endText.textContent = "💀 Kamu buat dia bete 💀";
+        chatArea.appendChild(endText);
+        chatAktif = false;
+        document.getElementById("inputArea").style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
